@@ -6,7 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 export default function OutlookSection() {
   // Anda bisa mengganti link ini setiap hari sesuai dengan file PDF terbaru dari Google Drive Anda.
   // Pastikan link tersebut adalah link langsung untuk mengunduh (direct download link).
-  const dailyPdfLink = "https://your-google-drive-link-here.pdf";
+  const dailyPdfLink = "https://docs.google.com/document/d/1mxpXzsKn1eOsidTRy1FzKgnVEZMxgbUWghtFipnyAJo/edit?usp=sharing";
 
   return (
     <section id="outlook" className="w-full py-16 md:py-24 lg:py-32 bg-background">
@@ -26,7 +26,7 @@ export default function OutlookSection() {
                 </p>
                 <div className="pt-4">
                   <Button asChild size="lg" className="transition-transform duration-300 hover:scale-105">
-                    <a href={dailyPdfLink} target="_blank" rel="noopener noreferrer" download>
+                    <a href={dailyPdfLink} target="_blank" rel="noopener noreferrer">
                       <DownloadCloud className="mr-2 h-5 w-5" />
                       Unduh Outlook PDF
                     </a>
@@ -36,11 +36,11 @@ export default function OutlookSection() {
             </div>
              <div className="relative h-64 md:h-auto">
                 <Image
-                  src="https://placehold.co/600x400.png"
+                  src="https://ik.imagekit.io/dimasguntur/my-porto-dimasguntur/20250717_1857_Investasi%20Saham%20Indonesia%203D_simple_compose_01k0c3t81ce0j9ts1nrqqr36ev.png?updatedAt=1752753524821"
                   alt="Stock Market Analysis"
-                  layout="fill"
-                  objectFit="cover"
-                  className="transition-transform duration-500 hover:scale-105"
+                  width={600}
+                  height={400}
+                  className="transition-transform duration-500 hover:scale-105 object-cover w-full h-full"
                   data-ai-hint="stock market chart"
                 />
              </div>

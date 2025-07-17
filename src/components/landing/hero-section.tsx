@@ -17,7 +17,7 @@ export default function HeroSection() {
                 </p>
                 <div className="mt-8">
                     <Button asChild size="lg" className="transition-transform duration-300 hover:scale-105">
-                    <Link href="#contact">Mulai Konsultasi</Link>
+                    <a href="https://wa.me/6285709947771" target="_blank" rel="noopener noreferrer">Mulai Konsultasi</a>
                     </Button>
                 </div>
             </div>
