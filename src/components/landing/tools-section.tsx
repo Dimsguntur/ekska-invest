@@ -288,9 +288,9 @@ export default function ToolsSection() {
                     <Tabs defaultValue="ara-arb" className="w-full">
                         <div className="flex justify-center border-b border-border">
                             <TabsList className="h-auto p-1.5 bg-transparent">
-                                <TabsTrigger value="ara-arb" className="text-xs sm:text-sm px-4 py-2">Kalkulator ARA/ARB</TabsTrigger>
-                                <TabsTrigger value="compounding" className="text-xs sm:text-sm px-4 py-2">Kalkulator Compounding</TabsTrigger>
-                                <TabsTrigger value="portfolio" className="text-xs sm:text-sm px-4 py-2">Kalkulator Portofolio</TabsTrigger>
+                                <TabsTrigger value="ara-arb" className="text-xs sm:text-sm px-4 py-2">ARA/ARB</TabsTrigger>
+                                <TabsTrigger value="compounding" className="text-xs sm:text-sm px-4 py-2">Compounding</TabsTrigger>
+                                <TabsTrigger value="portfolio" className="text-xs sm:text-sm px-4 py-2">Portofolio</TabsTrigger>
                             </TabsList>
                         </div>
                         <TabsContent value="ara-arb" className="pt-2">
