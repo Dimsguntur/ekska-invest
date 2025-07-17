@@ -1,15 +1,15 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { ArrowUpCircle, ArrowDownCircle, Banknote, Calendar, TrendingUp, Percent, Calculator, Info } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip as RechartsTooltip } from 'recharts';
 import { ChartConfig, ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
@@ -214,7 +214,7 @@ function PortfolioCalculator() {
            <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[300px]">
                 <ResponsiveContainer>
                     <PieChart>
-                        <Tooltip content={<ChartTooltipContent nameKey="stock" hideLabel />} />
+                        <RechartsTooltip content={<ChartTooltipContent nameKey="stock" hideLabel />} />
                         <Pie data={portfolio} dataKey="value" nameKey="stock" cx="50%" cy="50%" outerRadius={100} labelLine={false} label={({ cx, cy, midAngle, innerRadius, outerRadius, percent, index }) => {
                             const RADIAN = Math.PI / 180;
                             const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
@@ -269,7 +269,7 @@ export default function ToolsSection() {
   return (
     <section id="tools" className="w-full py-16 md:py-24 lg:py-32 bg-background/70">
       <div className="container px-4 md:px-6">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center">
+        <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
               Alat Investasi
@@ -282,25 +282,41 @@ export default function ToolsSection() {
             </p>
           </div>
         </div>
-        <Card className="mt-12 max-w-6xl mx-auto shadow-lg border-primary/20">
-            <Tabs defaultValue="ara-arb" className="w-full">
-            <TabsList className="grid w-full grid-cols-1 md:grid-cols-3">
-                <TabsTrigger value="ara-arb">Kalkulator ARA/ARB</TabsTrigger>
-                <TabsTrigger value="compounding">Kalkulator Compounding</TabsTrigger>
-                <TabsTrigger value="portfolio">Kalkulator Portofolio</TabsTrigger>
-            </TabsList>
-            <TabsContent value="ara-arb">
-                <ARBCalculator />
-            </TabsContent>
-            <TabsContent value="compounding">
-                <CompoundingCalculator />
-            </TabsContent>
-            <TabsContent value="portfolio">
-                <PortfolioCalculator />
-            </TabsContent>
-            </Tabs>
-        </Card>
+        <div className="grid lg:grid-cols-5 gap-12 items-center">
+            <div className="lg:col-span-2">
+                <Image 
+                    src="https://ik.imagekit.io/dimasguntur/my-porto-dimasguntur/20250717_1809_Ilustrasi%20Saham%20Indonesia_simple_compose_01k0c14z95f918kpjxhsjke3dp.png?updatedAt=1752751022034"
+                    alt="Ilustrasi Saham Indonesia"
+                    width={800}
+                    height={800}
+                    className="rounded-lg object-cover"
+                    data-ai-hint="stock market illustration"
+                />
+            </div>
+            <div className="lg:col-span-3">
+                <Card className="shadow-lg border-primary/20">
+                    <Tabs defaultValue="ara-arb" className="w-full" orientation="vertical">
+                    <TabsList className="grid w-full grid-cols-3 md:grid-cols-3 lg:grid-cols-1 lg:w-48 h-auto">
+                        <TabsTrigger value="ara-arb" className="text-xs sm:text-sm">Kalkulator ARA/ARB</TabsTrigger>
+                        <TabsTrigger value="compounding" className="text-xs sm:text-sm">Kalkulator Compounding</TabsTrigger>
+                        <TabsTrigger value="portfolio" className="text-xs sm:text-sm">Kalkulator Portofolio</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="ara-arb" className="mt-0 lg:ml-4">
+                        <ARBCalculator />
+                    </TabsContent>
+                    <TabsContent value="compounding" className="mt-0 lg:ml-4">
+                        <CompoundingCalculator />
+                    </TabsContent>
+                    <TabsContent value="portfolio" className="mt-0 lg:ml-4">
+                        <PortfolioCalculator />
+                    </TabsContent>
+                    </Tabs>
+                </Card>
+            </div>
+        </div>
       </div>
     </section>
   );
 }
+
+    
