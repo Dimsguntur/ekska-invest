@@ -21,7 +21,7 @@ export default function HeroSection() {
                     </Button>
                 </div>
             </div>
-            <div className="relative flex justify-center lg:hidden">
+            <div className="relative flex justify-center">
                  <Image 
                     src="https://ik.imagekit.io/dimasguntur/my-porto-dimasguntur/20250717_1809_Ilustrasi%20Saham%20Indonesia_simple_compose_01k0c14z95f918kpjxhsjke3dp.png?updatedAt=1752751022034"
                     alt="Ilustrasi Saham Indonesia"
