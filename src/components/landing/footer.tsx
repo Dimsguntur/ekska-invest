@@ -15,17 +15,17 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold text-foreground/90">Navigasi</h4>
             <ul className="mt-4 space-y-2 text-sm">
-              <li><Link href="#home" className="text-foreground/70 hover:text-primary transition-colors">Home</Link></li>
-              <li><Link href="#updates" className="text-foreground/70 hover:text-primary transition-colors">Update Harian</Link></li>
-              <li><Link href="#tools" className="text-foreground/70 hover:text-primary transition-colors">Tools</Link></li>
-              <li><Link href="#contact" className="text-foreground/70 hover:text-primary transition-colors">Konsultasi</Link></li>
+              <li><Link href="/#home" className="text-foreground/70 hover:text-primary transition-colors">Home</Link></li>
+              <li><Link href="/#updates" className="text-foreground/70 hover:text-primary transition-colors">Update Harian</Link></li>
+              <li><Link href="/#tools" className="text-foreground/70 hover:text-primary transition-colors">Tools</Link></li>
+              <li><Link href="/#contact" className="text-foreground/70 hover:text-primary transition-colors">Konsultasi</Link></li>
             </ul>
           </div>
            <div>
             <h4 className="font-semibold text-foreground/90">Legal</h4>
             <ul className="mt-4 space-y-2 text-sm">
-              <li><Link href="#" className="text-foreground/70 hover:text-primary transition-colors">Kebijakan Privasi</Link></li>
-              <li><Link href="#" className="text-foreground/70 hover:text-primary transition-colors">Syarat & Ketentuan</Link></li>
+              <li><Link href="/kebijakan-privasi" className="text-foreground/70 hover:text-primary transition-colors">Kebijakan Privasi</Link></li>
+              <li><Link href="/syarat-dan-ketentuan" className="text-foreground/70 hover:text-primary transition-colors">Syarat & Ketentuan</Link></li>
             </ul>
           </div>
           <div>
