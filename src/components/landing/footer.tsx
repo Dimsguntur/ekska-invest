@@ -32,13 +32,11 @@ export default function Footer() {
             <h4 className="font-semibold text-foreground/90">Hubungi Kami</h4>
             <address className="mt-4 space-y-2 text-sm not-italic text-foreground/70">
               <p>Jl. Jend. Sudirman Kav. 52-53, Jakarta Selatan</p>
-              <p>Email: <a href="mailto:info@ekska.com" className="hover:text-primary transition-colors">info@ekska.com</a></p>
+              <p>Email: <a href="mailto:ekspansikarir@gmail.com" className="hover:text-primary transition-colors">ekspansikarir@gmail.com</a></p>
             </address>
              <div className="flex mt-4 space-x-4">
-              <Link href="#" aria-label="Facebook" className="text-foreground/70 hover:text-primary transition-colors"><Facebook size={20} /></Link>
-              <Link href="#" aria-label="Twitter" className="text-foreground/70 hover:text-primary transition-colors"><Twitter size={20} /></Link>
-              <Link href="#" aria-label="Instagram" className="text-foreground/70 hover:text-primary transition-colors"><Instagram size={20} /></Link>
-              <Link href="#" aria-label="LinkedIn" className="text-foreground/70 hover:text-primary transition-colors"><Linkedin size={20} /></Link>
+              <Link href="https://www.facebook.com/profile.php?id=61577945235065" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-foreground/70 hover:text-primary transition-colors"><Facebook size={20} /></Link>
+              <Link href="https://www.instagram.com/ekspansikarir/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-foreground/70 hover:text-primary transition-colors"><Instagram size={20} /></Link>
             </div>
           </div>
         </div>
