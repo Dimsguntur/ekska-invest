@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -284,21 +285,23 @@ export default function ToolsSection() {
         <div className="flex justify-center">
             <div className="w-full max-w-4xl">
                 <Card className="shadow-lg border-primary/20">
-                    <Tabs defaultValue="ara-arb" className="w-full" orientation="vertical">
-                    <TabsList className="grid w-full grid-cols-3 lg:w-48 h-auto">
-                        <TabsTrigger value="ara-arb" className="text-xs sm:text-sm">Kalkulator ARA/ARB</TabsTrigger>
-                        <TabsTrigger value="compounding" className="text-xs sm:text-sm">Kalkulator Compounding</TabsTrigger>
-                        <TabsTrigger value="portfolio" className="text-xs sm:text-sm">Kalkulator Portofolio</TabsTrigger>
-                    </TabsList>
-                    <TabsContent value="ara-arb" className="mt-0 lg:ml-4">
-                        <ARBCalculator />
-                    </TabsContent>
-                    <TabsContent value="compounding" className="mt-0 lg:ml-4">
-                        <CompoundingCalculator />
-                    </TabsContent>
-                    <TabsContent value="portfolio" className="mt-0 lg:ml-4">
-                        <PortfolioCalculator />
-                    </TabsContent>
+                    <Tabs defaultValue="ara-arb" className="w-full">
+                        <div className="flex justify-center border-b border-border">
+                            <TabsList className="h-auto p-1.5 bg-transparent">
+                                <TabsTrigger value="ara-arb" className="text-xs sm:text-sm px-4 py-2">Kalkulator ARA/ARB</TabsTrigger>
+                                <TabsTrigger value="compounding" className="text-xs sm:text-sm px-4 py-2">Kalkulator Compounding</TabsTrigger>
+                                <TabsTrigger value="portfolio" className="text-xs sm:text-sm px-4 py-2">Kalkulator Portofolio</TabsTrigger>
+                            </TabsList>
+                        </div>
+                        <TabsContent value="ara-arb" className="pt-2">
+                            <ARBCalculator />
+                        </TabsContent>
+                        <TabsContent value="compounding" className="pt-2">
+                            <CompoundingCalculator />
+                        </TabsContent>
+                        <TabsContent value="portfolio" className="pt-2">
+                            <PortfolioCalculator />
+                        </TabsContent>
                     </Tabs>
                 </Card>
             </div>
