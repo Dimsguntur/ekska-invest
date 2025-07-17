@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { ArrowUpCircle, ArrowDownCircle, Banknote, Calendar, TrendingUp, Percent, Calculator, Info } from 'lucide-react';
@@ -282,21 +281,11 @@ export default function ToolsSection() {
             </p>
           </div>
         </div>
-        <div className="grid lg:grid-cols-5 gap-12 items-center">
-            <div className="lg:col-span-2">
-                <Image 
-                    src="https://ik.imagekit.io/dimasguntur/my-porto-dimasguntur/20250717_1809_Ilustrasi%20Saham%20Indonesia_simple_compose_01k0c14z95f918kpjxhsjke3dp.png?updatedAt=1752751022034"
-                    alt="Ilustrasi Saham Indonesia"
-                    width={800}
-                    height={800}
-                    className="rounded-lg object-cover"
-                    data-ai-hint="stock market illustration"
-                />
-            </div>
-            <div className="lg:col-span-3">
+        <div className="flex justify-center">
+            <div className="w-full max-w-4xl">
                 <Card className="shadow-lg border-primary/20">
                     <Tabs defaultValue="ara-arb" className="w-full" orientation="vertical">
-                    <TabsList className="grid w-full grid-cols-3 md:grid-cols-3 lg:grid-cols-1 lg:w-48 h-auto">
+                    <TabsList className="grid w-full grid-cols-3 lg:w-48 h-auto">
                         <TabsTrigger value="ara-arb" className="text-xs sm:text-sm">Kalkulator ARA/ARB</TabsTrigger>
                         <TabsTrigger value="compounding" className="text-xs sm:text-sm">Kalkulator Compounding</TabsTrigger>
                         <TabsTrigger value="portfolio" className="text-xs sm:text-sm">Kalkulator Portofolio</TabsTrigger>
@@ -318,5 +307,3 @@ export default function ToolsSection() {
     </section>
   );
 }
-
-    
