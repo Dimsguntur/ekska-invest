@@ -48,7 +48,7 @@ export async function submitContactForm(prevState: ContactFormState, formData: F
   // 5. Pilih jenis "Web app", konfigurasikan akses ke "Anyone", lalu klik "Deploy".
   // 6. Salin URL Web App yang diberikan dan tempel di sini.
   //
-  // --- Kode Google Apps Script ---
+  // --- Kode Google Apps Script untuk file kode.gs ---
   // function doPost(e) {
   //   try {
   //     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
@@ -61,7 +61,7 @@ export async function submitContactForm(prevState: ContactFormState, formData: F
   //   }
   // }
   // =========================================================================================
-  const GOOGLE_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycby0WlV7Kx1-rC3OczHk5tHDBxO6CqL8rF3VjA_P-B2_lJq0wE3vC4eX5Y6oF7iN8z9T/exec'; // GANTI DENGAN URL ANDA
+  const GOOGLE_SCRIPT_WEB_APP_URL = 'GANTI_DENGAN_URL_WEB_APP_ANDA'; // <-- PASTE URL ANDA DI SINI
 
   try {
      await fetch(GOOGLE_SCRIPT_WEB_APP_URL, {
