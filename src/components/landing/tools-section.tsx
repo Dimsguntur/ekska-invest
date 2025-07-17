@@ -4,54 +4,106 @@ import { useState, useMemo } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { ArrowUpCircle, ArrowDownCircle, Banknote, Calendar, TrendingUp, Percent } from 'lucide-react';
+import { ArrowUpCircle, ArrowDownCircle, Banknote, Calendar, TrendingUp, Percent, Calculator, Info } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
 import { ChartConfig, ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
-function ARBSystem() {
+function ARBCalculator() {
+  const [closingPrice, setClosingPrice] = useState('');
+  const [results, setResults] = useState<{ araPrice: number; arbPrice: number; araPercent: number; arbPercent: number } | null>(null);
+
+  const calculateAR = () => {
+    const price = parseFloat(closingPrice);
+    if (isNaN(price) || price <= 0) {
+      setResults(null);
+      return;
+    }
+
+    let araPercent;
+    if (price > 200) {
+      araPercent = 25;
+    } else { // Harga 50 - 200
+      araPercent = 35;
+    }
+    const arbPercent = 15; // Sesuai permintaan, ARB flat 15%
+
+    const araPrice = Math.floor(price * (1 + araPercent / 100));
+    const arbPrice = Math.ceil(price * (1 - arbPercent / 100));
+
+    setResults({ araPrice, arbPrice, araPercent, arbPercent });
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    // Allow only numbers
+    const value = e.target.value.replace(/[^0-9]/g, '');
+    setClosingPrice(value);
+  }
+
+  const formatCurrency = (value: number) => {
+    return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(value);
+  };
+
   return (
     <Card className="border-none shadow-none">
       <CardHeader>
-        <CardTitle className="font-headline text-2xl">Sistem ARA / ARB Saham</CardTitle>
-        <CardDescription>Memahami Auto Rejection Atas (ARA) dan Auto Rejection Bawah (ARB).</CardDescription>
+        <CardTitle className="font-headline text-2xl">Kalkulator ARA & ARB</CardTitle>
+        <CardDescription>Hitung potensi kenaikan (ARA) dan penurunan (ARB) maksimum harian saham.</CardDescription>
       </CardHeader>
-      <CardContent>
-        <Accordion type="single" collapsible className="w-full">
-          <AccordionItem value="item-1">
-            <AccordionTrigger className="font-semibold">Apa itu Auto Rejection Atas (ARA)?</AccordionTrigger>
-            <AccordionContent className="space-y-4">
-              <p>
-                ARA adalah batas maksimum kenaikan harga saham dalam satu hari perdagangan yang ditetapkan oleh Bursa Efek Indonesia (BEI) untuk menjaga stabilitas pasar. Jika harga saham mencapai batas ini, sistem akan menolak order beli di atas harga ARA.
-              </p>
-              <div className="flex items-center gap-4 p-4 rounded-lg bg-green-100 text-green-800">
-                <ArrowUpCircle className="h-10 w-10 text-green-600" />
-                <div>
-                  <h4 className="font-bold">Indikator ARA</h4>
-                  <p>Harga saham melonjak tajam dan menyentuh batas atas yang diizinkan.</p>
+      <CardContent className="grid md:grid-cols-2 gap-8 items-start">
+        <div className="space-y-4">
+          <div>
+            <Label htmlFor="closingPrice" className="flex items-center gap-2"><Calculator className="h-4 w-4 text-primary"/>Harga Penutupan Kemarin (Rp)</Label>
+            <Input
+              id="closingPrice"
+              type="text"
+              inputMode="numeric"
+              placeholder="Contoh: 1000"
+              value={closingPrice}
+              onChange={handleInputChange}
+            />
+          </div>
+          <Button onClick={calculateAR} className="w-full">Hitung ARA/ARB</Button>
+           <Alert>
+              <Info className="h-4 w-4" />
+              <AlertTitle>Disclaimer</AlertTitle>
+              <AlertDescription>
+                Perhitungan ini berdasarkan aturan umum ARA (25%/35%) dan ARB flat 15%. Aturan dapat berubah sewaktu-waktu.
+              </AlertDescription>
+            </Alert>
+        </div>
+        <div className="flex flex-col gap-4">
+            {results ? (
+                <>
+                 <Card className="bg-green-100 dark:bg-green-900/30 border-green-500/50">
+                    <CardHeader className="flex-row items-center gap-4 space-y-0 pb-2">
+                        <ArrowUpCircle className="h-8 w-8 text-green-600"/>
+                        <div>
+                            <CardTitle className="text-base font-semibold text-green-700 dark:text-green-400">Harga ARA (+{results.araPercent}%)</CardTitle>
+                            <p className="text-2xl font-bold text-green-800 dark:text-green-300">{formatCurrency(results.araPrice)}</p>
+                        </div>
+                    </CardHeader>
+                 </Card>
+                 <Card className="bg-red-100 dark:bg-red-900/30 border-red-500/50">
+                    <CardHeader className="flex-row items-center gap-4 space-y-0 pb-2">
+                        <ArrowDownCircle className="h-8 w-8 text-red-600"/>
+                         <div>
+                            <CardTitle className="text-base font-semibold text-red-700 dark:text-red-400">Harga ARB (-{results.arbPercent}%)</CardTitle>
+                            <p className="text-2xl font-bold text-red-800 dark:text-red-300">{formatCurrency(results.arbPrice)}</p>
+                        </div>
+                    </CardHeader>
+                 </Card>
+                </>
+            ) : (
+                <div className="flex items-center justify-center h-full min-h-[160px] bg-muted/50 rounded-lg">
+                    <p className="text-center text-muted-foreground p-4">Masukkan harga penutupan dan klik hitung untuk melihat hasil.</p>
                 </div>
-              </div>
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="item-2">
-            <AccordionTrigger className="font-semibold">Apa itu Auto Rejection Bawah (ARB)?</AccordionTrigger>
-            <AccordionContent className="space-y-4">
-              <p>
-                ARB adalah batas maksimum penurunan harga saham dalam satu hari. Ini mencegah kepanikan jual dan penurunan harga yang drastis. Jika harga saham mencapai batas ini, sistem akan menolak order jual di bawah harga ARB.
-              </p>
-               <div className="flex items-center gap-4 p-4 rounded-lg bg-red-100 text-red-800">
-                <ArrowDownCircle className="h-10 w-10 text-red-600" />
-                <div>
-                  <h4 className="font-bold">Indikator ARB</h4>
-                  <p>Harga saham anjlok tajam dan menyentuh batas bawah yang diizinkan.</p>
-                </div>
-              </div>
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
+            )}
+        </div>
       </CardContent>
     </Card>
   );
@@ -233,12 +285,12 @@ export default function ToolsSection() {
         <Card className="mt-12 max-w-6xl mx-auto shadow-lg border-primary/20">
             <Tabs defaultValue="ara-arb" className="w-full">
             <TabsList className="grid w-full grid-cols-1 md:grid-cols-3">
-                <TabsTrigger value="ara-arb">Sistem ARA/ARB</TabsTrigger>
+                <TabsTrigger value="ara-arb">Kalkulator ARA/ARB</TabsTrigger>
                 <TabsTrigger value="compounding">Kalkulator Compounding</TabsTrigger>
                 <TabsTrigger value="portfolio">Kalkulator Portofolio</TabsTrigger>
             </TabsList>
             <TabsContent value="ara-arb">
-                <ARBSystem />
+                <ARBCalculator />
             </TabsContent>
             <TabsContent value="compounding">
                 <CompoundingCalculator />
