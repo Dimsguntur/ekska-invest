@@ -4,6 +4,10 @@ import { DownloadCloud } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 export default function OutlookSection() {
+  // Anda bisa mengganti link ini setiap hari sesuai dengan file PDF terbaru dari Google Drive Anda.
+  // Pastikan link tersebut adalah link langsung untuk mengunduh (direct download link).
+  const dailyPdfLink = "https://your-google-drive-link-here.pdf";
+
   return (
     <section id="outlook" className="w-full py-16 md:py-24 lg:py-32 bg-background">
       <div className="container px-4 md:px-6">
@@ -22,8 +26,7 @@ export default function OutlookSection() {
                 </p>
                 <div className="pt-4">
                   <Button asChild size="lg" className="transition-transform duration-300 hover:scale-105">
-                    {/* In a real app, this would link to the PDF file */}
-                    <a href="/placeholder.pdf" download>
+                    <a href={dailyPdfLink} target="_blank" rel="noopener noreferrer" download>
                       <DownloadCloud className="mr-2 h-5 w-5" />
                       Unduh Outlook PDF
                     </a>
