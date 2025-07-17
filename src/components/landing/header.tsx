@@ -1,0 +1,79 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { Menu, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+
+const navLinks = [
+  { href: '#home', label: 'Home' },
+  { href: '#updates', label: 'Update Harian' },
+  { href: '#outlook', label: 'Outlook' },
+  { href: '#tools', label: 'Tools' },
+  { href: '#contact', label: 'Konsultasi' },
+];
+
+export default function Header() {
+  const [isSheetOpen, setSheetOpen] = useState(false);
+
+  const handleLinkClick = () => {
+    setSheetOpen(false);
+  };
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container flex h-16 items-center">
+        <Link href="#home" className="mr-6 flex items-center space-x-2">
+          <span className="font-bold font-headline text-lg text-primary">EksKa Investment</span>
+        </Link>
+        <div className="flex flex-1 items-center justify-end space-x-2">
+          <nav className="hidden md:flex gap-6">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm font-medium text-foreground/60 transition-colors hover:text-foreground"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="md:hidden">
+            <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-6 w-6" />
+                  <span className="sr-only">Open Menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[240px]">
+                <div className="flex justify-between items-center mb-6">
+                  <Link href="#home" className="font-bold font-headline text-lg text-primary" onClick={handleLinkClick}>
+                    EksKa Investment
+                  </Link>
+                   <Button variant="ghost" size="icon" onClick={() => setSheetOpen(false)}>
+                      <X className="h-6 w-6" />
+                      <span className="sr-only">Close Menu</span>
+                    </Button>
+                </div>
+                <nav className="flex flex-col gap-4">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="text-lg font-medium text-foreground/80 transition-colors hover:text-foreground"
+                      onClick={handleLinkClick}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}

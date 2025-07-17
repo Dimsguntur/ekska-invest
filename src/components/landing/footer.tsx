@@ -1,0 +1,51 @@
+import Link from 'next/link';
+import { Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
+
+export default function Footer() {
+  return (
+    <footer className="dark bg-background text-foreground">
+      <div className="container py-12 px-4 md:px-6">
+        <div className="grid gap-8 grid-cols-2 md:grid-cols-4">
+          <div className="col-span-2 md:col-span-1">
+            <h3 className="text-lg font-bold font-headline text-primary">EksKa Investment</h3>
+            <p className="mt-2 text-sm text-foreground/70">
+              Alat Investasi Cerdas & Konsultasi Portofolio Saham Indonesia.
+            </p>
+          </div>
+          <div>
+            <h4 className="font-semibold text-foreground/90">Navigasi</h4>
+            <ul className="mt-4 space-y-2 text-sm">
+              <li><Link href="#home" className="text-foreground/70 hover:text-primary transition-colors">Home</Link></li>
+              <li><Link href="#updates" className="text-foreground/70 hover:text-primary transition-colors">Update Harian</Link></li>
+              <li><Link href="#tools" className="text-foreground/70 hover:text-primary transition-colors">Tools</Link></li>
+              <li><Link href="#contact" className="text-foreground/70 hover:text-primary transition-colors">Konsultasi</Link></li>
+            </ul>
+          </div>
+           <div>
+            <h4 className="font-semibold text-foreground/90">Legal</h4>
+            <ul className="mt-4 space-y-2 text-sm">
+              <li><Link href="#" className="text-foreground/70 hover:text-primary transition-colors">Kebijakan Privasi</Link></li>
+              <li><Link href="#" className="text-foreground/70 hover:text-primary transition-colors">Syarat & Ketentuan</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold text-foreground/90">Hubungi Kami</h4>
+            <address className="mt-4 space-y-2 text-sm not-italic text-foreground/70">
+              <p>Jl. Jend. Sudirman Kav. 52-53, Jakarta Selatan</p>
+              <p>Email: <a href="mailto:info@ekska.com" className="hover:text-primary transition-colors">info@ekska.com</a></p>
+            </address>
+             <div className="flex mt-4 space-x-4">
+              <Link href="#" aria-label="Facebook" className="text-foreground/70 hover:text-primary transition-colors"><Facebook size={20} /></Link>
+              <Link href="#" aria-label="Twitter" className="text-foreground/70 hover:text-primary transition-colors"><Twitter size={20} /></Link>
+              <Link href="#" aria-label="Instagram" className="text-foreground/70 hover:text-primary transition-colors"><Instagram size={20} /></Link>
+              <Link href="#" aria-label="LinkedIn" className="text-foreground/70 hover:text-primary transition-colors"><Linkedin size={20} /></Link>
+            </div>
+          </div>
+        </div>
+        <div className="mt-8 pt-8 border-t border-border text-center text-sm text-foreground/50">
+          <p>&copy; {new Date().getFullYear()} EksKa Investment. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
