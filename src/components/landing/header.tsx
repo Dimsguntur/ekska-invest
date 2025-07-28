@@ -8,23 +8,25 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 const navLinks = [
-  { href: '/#home', label: 'Home' },
-  { href: '/#updates', label: 'Update Harian' },
-  { href: '/#outlook', label: 'Outlook' },
-  { href: '/#tools', label: 'Tools' },
-  { href: '/#contact', label: 'Konsultasi' },
+  { href: '#home', label: 'Home' },
+  { href: '#updates', label: 'Update Harian' },
+  { href: '#outlook', label: 'Outlook' },
+  { href: '#tools', label: 'Tools' },
+  { href: '#contact', label: 'Konsultasi' },
 ];
 
 export default function Header() {
   const [isSheetOpen, setSheetOpen] = useState(false);
+  const pathname = usePathname();
 
   const handleLinkClick = () => {
     setSheetOpen(false);
   };
-
+  
   const getLinkHref = (href: string) => {
-    // Always return the full path to the anchor on the homepage
-    return href.startsWith('/#') ? `/${href.substring(1)}` : href;
+    // If we are on the homepage, use the hash directly for smooth scrolling.
+    // Otherwise, construct a full path to the homepage section.
+    return pathname === '/' ? href : `/${href}`;
   }
 
   return (
