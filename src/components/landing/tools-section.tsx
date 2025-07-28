@@ -137,7 +137,7 @@ function CompoundingCalculator() {
   return (
     <Card className="border-none shadow-none">
        <CardHeader>
-        <CardTitle className="font-headline text-2xl">Kalkulator Compounding Saham</CardTitle>
+        <CardTitle className="font-headline text-2xl">Kalkulator Compounding</CardTitle>
         <CardDescription>Proyeksikan pertumbuhan investasi Anda dari waktu ke waktu dengan efek compounding.</CardDescription>
       </CardHeader>
       <CardContent className="grid md:grid-cols-2 gap-8">
@@ -164,7 +164,7 @@ function CompoundingCalculator() {
             <Card className="w-full h-full flex flex-col items-center justify-center bg-primary/10 p-6 text-center">
                  <CardTitle className="text-xl font-headline text-primary">Hasil Proyeksi</CardTitle>
                  {hasCalculated ? (
-                    <p className="text-4xl font-bold text-primary mt-4">{formatCurrency(result)}</p>
+                    <p className="text-2xl md:text-4xl font-bold text-primary mt-4 break-all">{formatCurrency(result)}</p>
                  ) : (
                     <p className="text-muted-foreground mt-4">Masukkan data dan klik hitung untuk melihat proyeksi.</p>
                  )}
@@ -206,7 +206,7 @@ function PortfolioCalculator() {
   return (
      <Card className="border-none shadow-none">
        <CardHeader>
-        <CardTitle className="font-headline text-2xl">Kalkulator Portofolio Saham</CardTitle>
+        <CardTitle className="font-headline text-2xl">Kalkulator Portofolio</CardTitle>
         <CardDescription>Simulasikan dan kelola alokasi saham dalam portofolio Anda.</CardDescription>
       </CardHeader>
       <CardContent className="grid md:grid-cols-2 gap-8 items-center">
@@ -287,7 +287,7 @@ export default function ToolsSection() {
                 <Card className="shadow-lg border-primary/20">
                     <Tabs defaultValue="ara-arb" className="w-full">
                         <div className="flex justify-center border-b border-border">
-                            <TabsList className="h-auto p-1.5 bg-transparent">
+                            <TabsList className="h-auto p-1.5 bg-transparent flex-wrap sm:flex-nowrap">
                                 <TabsTrigger value="ara-arb" className="text-xs sm:text-sm px-4 py-2">ARA/ARB</TabsTrigger>
                                 <TabsTrigger value="compounding" className="text-xs sm:text-sm px-4 py-2">Compounding</TabsTrigger>
                                 <TabsTrigger value="portfolio" className="text-xs sm:text-sm px-4 py-2">Portofolio</TabsTrigger>
