@@ -6,7 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 export default function OutlookSection() {
   // Anda bisa mengganti link ini setiap hari sesuai dengan file PDF terbaru dari Google Drive Anda.
   // Pastikan link tersebut adalah link langsung untuk mengunduh (direct download link).
-  const dailyPdfLink = "https://docs.google.com/document/d/1mxpXzsKn1eOsidTRy1FzKgnVEZMxgbUWghtFipnyAJo/edit?usp=sharing";
+  const dailyPdfLink = "https://ik.imagekit.io/dimasguntur/my-porto-dimasguntur/OUTLOOK%20SAHAM%2028072025.pdf?updatedAt=1753694144552";
 
   return (
     <section id="outlook" className="w-full py-16 md:py-24 lg:py-32 bg-background">
