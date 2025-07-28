@@ -10,11 +10,11 @@ export default function TermsAndConditionsPage() {
       <Header />
       <main className="flex-1 py-16 md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
-          <Card className="max-w-4xl mx-auto">
+          <Card className="max-w-4xl mx-auto border-primary/20 shadow-lg">
             <CardHeader>
               <CardTitle className="text-3xl font-bold font-headline text-primary">Syarat dan Ketentuan</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6 text-foreground/80">
+            <CardContent className="space-y-6 text-foreground/80 pt-6">
               
               <Alert variant="destructive">
                 <AlertTriangle className="h-4 w-4" />

@@ -8,11 +8,11 @@ export default function PrivacyPolicyPage() {
       <Header />
       <main className="flex-1 py-16 md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
-          <Card className="max-w-4xl mx-auto">
+          <Card className="max-w-4xl mx-auto border-primary/20 shadow-lg">
             <CardHeader>
               <CardTitle className="text-3xl font-bold font-headline text-primary">Kebijakan Privasi</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4 text-foreground/80">
+            <CardContent className="space-y-4 text-foreground/80 pt-6">
               <p>
                 Selamat datang di Kebijakan Privasi EksKa Investment. Privasi Anda sangat penting bagi kami. Kebijakan ini menjelaskan jenis informasi pribadi yang kami kumpulkan dan bagaimana kami menggunakannya.
               </p>

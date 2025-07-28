@@ -2,29 +2,35 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 const navLinks = [
-  { href: '#home', label: 'Home' },
-  { href: '#updates', label: 'Update Harian' },
-  { href: '#outlook', label: 'Outlook' },
-  { href: '#tools', label: 'Tools' },
-  { href: '#contact', label: 'Konsultasi' },
+  { href: '/#home', label: 'Home' },
+  { href: '/#updates', label: 'Update Harian' },
+  { href: '/#outlook', label: 'Outlook' },
+  { href: '/#tools', label: 'Tools' },
+  { href: '/#contact', label: 'Konsultasi' },
 ];
 
 export default function Header() {
   const [isSheetOpen, setSheetOpen] = useState(false);
+  const pathname = usePathname();
 
   const handleLinkClick = () => {
     setSheetOpen(false);
   };
 
+  const getLinkHref = (hash: string) => {
+    return pathname === '/' ? hash : `/${hash}`;
+  }
+
   return (
     <header className="sticky top-4 z-50 mx-auto w-[95%] max-w-7xl rounded-2xl border border-border/20 bg-background/80 shadow-lg backdrop-blur-lg supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
-        <Link href="#home" className="mr-6 flex items-center space-x-2">
+        <Link href="/" className="mr-6 flex items-center space-x-2">
           <span className="font-bold font-headline text-lg text-primary">EksKa Investment</span>
         </Link>
         <div className="flex flex-1 items-center justify-end space-x-2">
@@ -32,7 +38,7 @@ export default function Header() {
             {navLinks.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                href={getLinkHref(link.href)}
                 className="text-sm font-medium text-foreground/60 transition-colors hover:text-foreground"
               >
                 {link.label}
@@ -47,21 +53,17 @@ export default function Header() {
                   <span className="sr-only">Open Menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[240px]">
-                <div className="flex justify-between items-center mb-6">
-                  <Link href="#home" className="font-bold font-headline text-lg text-primary" onClick={handleLinkClick}>
-                    EksKa Investment
-                  </Link>
-                   <Button variant="ghost" size="icon" onClick={() => setSheetOpen(false)}>
-                      <X className="h-6 w-6" />
-                      <span className="sr-only">Close Menu</span>
-                    </Button>
-                </div>
+              <SheetContent side="right" className="w-[240px] p-4">
+                 <div className="flex items-center justify-between mb-6">
+                    <Link href="/" onClick={handleLinkClick}>
+                      <span className="font-bold font-headline text-lg text-primary">EksKa Investment</span>
+                    </Link>
+                  </div>
                 <nav className="flex flex-col gap-4">
                   {navLinks.map((link) => (
                     <Link
                       key={link.href}
-                      href={link.href}
+                      href={getLinkHref(link.href)}
                       className="text-lg font-medium text-foreground/80 transition-colors hover:text-foreground"
                       onClick={handleLinkClick}
                     >
