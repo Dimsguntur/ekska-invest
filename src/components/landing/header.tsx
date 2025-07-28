@@ -17,14 +17,14 @@ const navLinks = [
 
 export default function Header() {
   const [isSheetOpen, setSheetOpen] = useState(false);
-  const pathname = usePathname();
 
   const handleLinkClick = () => {
     setSheetOpen(false);
   };
 
-  const getLinkHref = (hash: string) => {
-    return pathname === '/' ? hash : `/${hash}`;
+  const getLinkHref = (href: string) => {
+    // Always return the full path to the anchor on the homepage
+    return href.startsWith('/#') ? `/${href.substring(1)}` : href;
   }
 
   return (
