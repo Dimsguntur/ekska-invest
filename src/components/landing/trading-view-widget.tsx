@@ -9,20 +9,23 @@ function TradingViewWidget() {
     () => {
       if (!container.current) return;
       
-      // Clear the container before appending the script
+      // Clear the container before appending the script to avoid duplicates on re-render
       container.current.innerHTML = '';
 
       const script = document.createElement("script");
-      script.src = "https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js";
+      script.src = "https://s3.tradingview.com/external-embedding/embed-widget-hotlists.js";
       script.type = "text/javascript";
       script.async = true;
       script.innerHTML = `
         {
+          "exchange": "IDX",
           "colorTheme": "light",
-          "dateRange": "12M",
+          "dateRange": "1D",
+          "showChart": true,
           "locale": "id",
           "largeChartUrl": "",
           "isTransparent": false,
+          "showSymbolLogo": true,
           "showFloatingTooltip": false,
           "plotLineColorGrowing": "rgba(230, 107, 36, 1)",
           "plotLineColorFalling": "rgba(230, 107, 36, 1)",
@@ -33,62 +36,21 @@ function TradingViewWidget() {
           "belowLineFillColorGrowingBottom": "rgba(230, 107, 36, 0)",
           "belowLineFillColorFallingBottom": "rgba(230, 107, 36, 0)",
           "symbolActiveColor": "rgba(230, 107, 36, 0.12)",
-          "tabs": [
-            {
-              "title": "IHSG",
-              "symbols": [
-                {
-                  "s": "IDX:COMPOSITE",
-                  "d": "IHSG"
-                },
-                {
-                  "s": "IDX:TAPG",
-                  "d": "TAPG"
-                },
-                {
-                  "s": "IDX:BBCA",
-                  "d": "BBCA"
-                },
-                {
-                  "s": "IDX:BBRI",
-                  "d": "BBRI"
-                },
-                {
-                  "s": "IDX:BMRI",
-                  "d": "BMRI"
-                },
-                {
-                  "s": "IDX:BRIS",
-                  "d": "BRIS"
-                },
-                {
-                  "s": "IDX:BBNI",
-                  "d": "BBNI"
-                }
-              ],
-              "originalTitle": "IHSG"
-            }
-          ],
           "width": "100%",
-          "height": "550",
-          "showSymbolLogo": true,
-          "showChart": true
+          "height": "550"
         }`;
       
-      // Check if the script is already there to avoid duplicates on re-renders
-      if (!container.current.querySelector('script')) {
-        container.current.appendChild(script);
-      }
+      container.current.appendChild(script);
     },
     []
   );
 
   return (
-    <div className="tradingview-widget-container" ref={container} style={{ width: '100%', maxWidth: '800px', height: '550px' }}>
+    <div className="tradingview-widget-container" ref={container} style={{ width: '100%', maxWidth: '400px', height: '550px' }}>
       <div className="tradingview-widget-container__widget"></div>
-      <div className="tradingview-widget-copyright" style={{ display: 'none' }}>
-        <a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">
-          <span className="blue-text">Track all markets on TradingView</span>
+      <div className="tradingview-widget-copyright" style={{fontSize: '13px', lineHeight: '32px', textAlign: 'center', verticalAlign: 'middle', fontFamily: 'Inter, sans-serif', color: '#9DB2BD'}}>
+        <a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank" style={{color: '#9DB2BD', textDecoration: 'none'}}>
+          <span className="blue-text">Data pasar oleh TradingView</span>
         </a>
       </div>
     </div>

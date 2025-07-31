@@ -12,10 +12,10 @@ export default function StockUpdatesSection() {
               Update Harian
             </div>
             <h2 className="text-3xl font-bold font-headline tracking-tighter sm:text-5xl text-primary">
-              Pergerakan Pasar Hari Ini
+              Saham Paling Aktif Hari Ini
             </h2>
             <p className="max-w-[900px] text-foreground/70 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Data pasar saham Indonesia langsung dari TradingView.
+              Data saham paling aktif di Bursa Efek Indonesia (IDX) hari ini.
             </p>
           </div>
         </div>
