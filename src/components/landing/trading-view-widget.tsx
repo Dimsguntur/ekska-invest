@@ -22,7 +22,7 @@ function TradingViewWidget() {
           "colorTheme": "light",
           "dateRange": "1D",
           "showChart": true,
-          "locale": "id",
+          "locale": "en",
           "largeChartUrl": "",
           "isTransparent": false,
           "showSymbolLogo": true,
@@ -50,7 +50,7 @@ function TradingViewWidget() {
       <div className="tradingview-widget-container__widget"></div>
       <div className="tradingview-widget-copyright" style={{fontSize: '13px', lineHeight: '32px', textAlign: 'center', verticalAlign: 'middle', fontFamily: 'Inter, sans-serif', color: '#9DB2BD'}}>
         <a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank" style={{color: '#9DB2BD', textDecoration: 'none'}}>
-          <span className="blue-text">Data pasar oleh TradingView</span>
+          <span className="blue-text">Market data by TradingView</span>
         </a>
       </div>
     </div>
