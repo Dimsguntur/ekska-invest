@@ -30,7 +30,10 @@ export default function Header() {
     }
     // If we are on the homepage, use the hash directly for smooth scrolling.
     // Otherwise, construct a full path to the homepage section.
-    return pathname === '/' ? href : href.startsWith('/#') ? href : `/${href}`;
+    if (pathname === '/') {
+        return href.substring(1); // Returns '#updates', '#tools', etc.
+    }
+    return href; // Returns '/#updates', '/#tools', etc.
   }
 
   return (
