@@ -8,11 +8,11 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 const navLinks = [
-  { href: '#home', label: 'Home' },
-  { href: '#updates', label: 'Update Harian' },
-  { href: '#outlook', label: 'Outlook' },
-  { href: '#tools', label: 'Tools' },
-  { href: '#contact', label: 'Konsultasi' },
+  { href: '/', label: 'Home' },
+  { href: '/#updates', label: 'Update Harian' },
+  { href: '/outlook', label: 'Outlook' },
+  { href: '/#tools', label: 'Tools' },
+  { href: '/#contact', label: 'Konsultasi' },
 ];
 
 export default function Header() {
@@ -24,6 +24,10 @@ export default function Header() {
   };
   
   const getLinkHref = (href: string) => {
+    // For direct page links like /outlook, use them as is.
+    if (!href.includes('#')) {
+      return href;
+    }
     // If we are on the homepage, use the hash directly for smooth scrolling.
     // Otherwise, construct a full path to the homepage section.
     return pathname === '/' ? href : `/${href}`;

@@ -1,13 +1,10 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { DownloadCloud } from 'lucide-react';
+import { DownloadCloud, ArrowRight } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import Link from 'next/link';
 
 export default function OutlookSection() {
-  // Anda bisa mengganti link ini setiap hari sesuai dengan file PDF terbaru dari Google Drive Anda.
-  // Pastikan link tersebut adalah link langsung untuk mengunduh (direct download link).
-  const dailyPdfLink = "https://ik.imagekit.io/dimasguntur/my-porto-dimasguntur/OUTLOOK%20SAHAM%2028072025.pdf?updatedAt=1753694144552";
-
   return (
     <section id="outlook" className="w-full py-16 md:py-24 lg:py-32 bg-background">
       <div className="container px-4 md:px-6">
@@ -22,14 +19,14 @@ export default function OutlookSection() {
                   Dapatkan Insight Mingguan & Bulanan
                 </h2>
                 <p className="text-foreground/70">
-                  Unduh laporan outlook saham kami untuk mendapatkan analisis mendalam, tren pasar, dan rekomendasi ahli. Bekali diri Anda dengan pengetahuan untuk membuat keputusan investasi yang lebih baik.
+                  Kunjungi halaman arsip kami untuk mengunduh laporan outlook saham, analisis mendalam, tren pasar, dan rekomendasi ahli. Bekali diri Anda dengan pengetahuan untuk membuat keputusan investasi yang lebih baik.
                 </p>
                 <div className="pt-4">
                   <Button asChild size="lg" className="transition-transform duration-300 hover:scale-105">
-                    <a href={dailyPdfLink} target="_blank" rel="noopener noreferrer">
-                      <DownloadCloud className="mr-2 h-5 w-5" />
-                      Unduh Outlook PDF
-                    </a>
+                    <Link href="/outlook">
+                      <ArrowRight className="mr-2 h-5 w-5" />
+                      Lihat Semua Outlook
+                    </Link>
                   </Button>
                 </div>
               </div>
