@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'EksKa Insight',
+  title: 'EksKa Investment',
   description: 'Konsultasi Portofolio Saham Indonesia & Alat Investasi Cerdas',
 };
 
