@@ -8,6 +8,12 @@ import { Download, CalendarDays } from 'lucide-react';
 // Cukup salin objek di bawah dan ganti nilainya
 const outlookData = [
   {
+    title: 'Outlook Saham NCKL - Trimegah Bangun Persada Tbk.',
+    date: '02 Agustus 2025',
+    url: 'https://ik.imagekit.io/dimasguntur/my-porto-dimasguntur/OUTLOOK%20SAHAM%20NCKL.pdf?updatedAt=1754135612294',
+    description: 'Analisis outlook untuk saham NCKL (Trimegah Bangun Persada Tbk.).'
+  },
+  {
     title: 'Analisis Outlook Saham Mingguan',
     date: '28 Juli 2025',
     url: 'https://ik.imagekit.io/dimasguntur/my-porto-dimasguntur/OUTLOOK%20SAHAM%2028072025.pdf?updatedAt=1753694144552',
