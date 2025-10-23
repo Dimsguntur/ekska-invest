@@ -8,6 +8,12 @@ import { Download, CalendarDays } from 'lucide-react';
 // Cukup salin objek di bawah dan ganti nilainya
 const outlookData = [
   {
+    title: 'Outlook Saham JPFA - PT Japfa Comfeed Indonesia Tbk.',
+    date: '23 Oktober 2025',
+    url: 'https://ik.imagekit.io/dimasguntur/my-porto-dimasguntur/OUTLOOK%20SAHAM%20JPFA.pdf',
+    description: 'Analisis outlook untuk saham JPFA (PT Japfa Comfeed Indonesia Tbk.).'
+  },
+  {
     title: 'Outlook Saham NCKL - Trimegah Bangun Persada Tbk.',
     date: '02 Agustus 2025',
     url: 'https://ik.imagekit.io/dimasguntur/my-porto-dimasguntur/OUTLOOK%20SAHAM%20NCKL.pdf?updatedAt=1754135612294',
