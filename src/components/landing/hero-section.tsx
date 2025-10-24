@@ -8,7 +8,18 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-grid-orange-500/[0.05] bg-[length:100px_100px] [mask-image:linear-gradient(to_bottom,white_20%,transparent_100%)]"></div>
       <div className="container mx-auto px-4 md:px-6 z-10 relative">
         <div className="grid lg:grid-cols-2 gap-8 items-center">
-            <div className="text-center lg:text-left">
+            <div className="text-center lg:text-left order-2 lg:order-1">
+                 <Image 
+                    src="https://ik.imagekit.io/dimasguntur/my-porto-dimasguntur/20250717_1809_Ilustrasi%20Saham%20Indonesia_simple_compose_01k0c14z95f918kpjxhsjke3dp.png?updatedAt=1752751022034"
+                    alt="Ilustrasi Saham Indonesia"
+                    width={500}
+                    height={500}
+                    className="rounded-lg object-contain mx-auto"
+                    data-ai-hint="stock market illustration"
+                    priority
+                />
+            </div>
+            <div className="text-center lg:text-left order-1 lg:order-2">
                 <h1 className="font-headline text-4xl font-bold tracking-tighter text-primary sm:text-5xl md:text-6xl lg:text-7xl">
                     EksKa Investment
                 </h1>
@@ -20,17 +31,6 @@ export default function HeroSection() {
                     <a href="https://wa.me/6285709947771" target="_blank" rel="noopener noreferrer">Mulai Konsultasi</a>
                     </Button>
                 </div>
-            </div>
-            <div className="relative flex justify-center">
-                 <Image 
-                    src="https://ik.imagekit.io/dimasguntur/my-porto-dimasguntur/20250717_1809_Ilustrasi%20Saham%20Indonesia_simple_compose_01k0c14z95f918kpjxhsjke3dp.png?updatedAt=1752751022034"
-                    alt="Ilustrasi Saham Indonesia"
-                    width={500}
-                    height={500}
-                    className="rounded-lg object-contain"
-                    data-ai-hint="stock market illustration"
-                    priority
-                />
             </div>
         </div>
       </div>
