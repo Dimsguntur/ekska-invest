@@ -6,7 +6,7 @@ const siteConfig = {
   name: 'EksKa Investment',
   url: 'https://ekskainvestment.com', // Ganti dengan domain Anda jika sudah ada
   description: 'EksKa Investment, bagian dari EksKa Group, menyediakan konsultasi portofolio saham Indonesia, analisis pasar, dan alat investasi cerdas untuk membantu Anda sukses berinvestasi saham.',
-  ogImage: 'https://ik.imagekit.io/dimasguntur/my-porto-dimasguntur/20250717_1809_Ilustrasi%20Saham%20Indonesia_simple_compose_01k0c14z95f918kpjxhsjke3dp.png?updatedAt=1752751022034', // Ganti dengan URL gambar utama Anda
+  ogImage: 'https://ik.imagekit.io/dimasguntur/my-porto-dimasguntur/20250717_1809_Ilustrasi%20Saham%20Indonesia_simple_compose_01k0c14z95f918kpjxhsjke3dp%20(1).png?updatedAt=1761280533693', // Ganti dengan URL gambar utama Anda
   keywords: [
     'investasi', 
     'saham', 

@@ -10,7 +10,7 @@ export default function HeroSection() {
         <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div className="text-center lg:text-left order-2 lg:order-1">
                  <Image 
-                    src="https://ik.imagekit.io/dimasguntur/my-porto-dimasguntur/20250717_1809_Ilustrasi%20Saham%20Indonesia_simple_compose_01k0c14z95f918kpjxhsjke3dp.png?updatedAt=1752751022034"
+                    src="https://ik.imagekit.io/dimasguntur/my-porto-dimasguntur/20250717_1809_Ilustrasi%20Saham%20Indonesia_simple_compose_01k0c14z95f918kpjxhsjke3dp%20(1).png?updatedAt=1761280533693"
                     alt="Ilustrasi Saham Indonesia"
                     width={500}
                     height={500}
